@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Лабораторная работа № 5 - Форма и обработка данных">
+  <title>Анкета студента (CSS3) - Евстигнеев Фёдор</title>
+  <link rel="stylesheet" type="text/css" href="styles.css" />
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      margin: 20px 30px;
+      color: #000;
+      background-color: #fff;
+    }
+    header h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    nav {
+      background-color: #f8f9fa;
+      border: 1px solid #ccc;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+    }
+    section {
+      margin-bottom: 24px;
+    }
+    fieldset {
+      margin-bottom: 16px;
+      padding: 14px 20px;
+      max-width: 720px;
+      border: 1px solid #888;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 6px;
+    }
+    .anketa-title {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+    table.anketa-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.anketa-table td {
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    table.anketa-table td.label-col {
+      width: 44%;
+    }
+    .result-box {
+      background-color: #f4f8fb;
+      border: 1px solid #90caf9;
+      padding: 12px 18px;
+      max-width: 720px;
+      margin-top: 12px;
+    }
+    footer {
+      margin-top: 25px;
+      background-color: #f8f9fa;
+      padding: 10px 18px;
+      border-top: 2px solid #666;
+    }
+  </style>
+</head>
+<body>
+  <a id="top"></a>
+
+  <header>
+    <h1>Я, <mark>Евстигнеев Фёдор Алексеевич</mark>, изучаю HTML5</h1>
+  </header>
+
+  <nav>
+    <strong>Навигация:</strong>
+    <a href="#anketa-section">Задание 1 (Анкета студента)</a> |
+    <a href="#html5-fields">Задание 2 (Поля HTML5 и валидация)</a> |
+    <a href="#result-section">Задание 3 (Обработка данных)</a>
+  </nav>
+
+  <main>
+    <form id="studentForm" method="get" action="index.html" autocomplete="on" oninput="processFormData()">
+      <!-- Задание 1: Основная анкета студента по образцу из методических указаний -->
+      <section id="anketa-section">
+        <h2>Задание 1. Анкета студента группы 220032-11</h2>
+        <fieldset>
+          <legend>Основные анкетные данные</legend>
+          <div class="anketa-title">Заполните анкету</div>
+          <table class="anketa-table">
+            <tr>
+              <td class="label-col"><label for="firstName">Имя:</label></td>
+              <td>
+                <input type="text" id="firstName" name="firstName" value="Фёдор"
+                       placeholder="Введите имя" size="28" maxlength="40" autofocus required />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="fullName">Фамилия и отчество:</label></td>
+              <td>
+                <input type="text" id="fullName" name="fullName" value="Евстигнеев Алексеевич"
+                       placeholder="Фамилия и отчество" size="28" required />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="groupCode">Учебная группа (readonly):</label></td>
+              <td>
+                <input type="text" id="groupCode" name="groupCode" value="220032-11" size="15" readonly />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col">Пол:</td>
+              <td>
+                <label><input type="radio" name="gender" value="Мужской" checked /> Мужской</label>
+                <label><input type="radio" name="gender" value="Женский" /> Женский</label>
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="education">Образование:</label></td>
+              <td>
+                <select id="education" name="education">
+                  <optgroup label="Общее и среднее">
+                    <option value="Среднее или ниже">Среднее или ниже</option>
+                    <option value="Среднее профессиональное">Среднее профессиональное</option>
+                  </optgroup>
+                  <optgroup label="Высшее образование (ТулГУ)">
+                    <option value="Неоконченное высшее (3 курс)" selected>Неоконченное высшее (3 курс)</option>
+                    <option value="Высшее (бакалавриат / специалитет)">Высшее (бакалавриат / специалитет)</option>
+                  </optgroup>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col">Какие языки программирования Вы знаете:</td>
+              <td>
+                <label><input type="checkbox" name="lang_php" value="PHP" checked /> PHP</label>
+                <label><input type="checkbox" name="lang_cpp" value="C++" checked /> C++</label>
+                <label><input type="checkbox" name="lang_java" value="Java" /> Java</label>
+                <label><input type="checkbox" name="lang_js" value="JavaScript" checked /> JavaScript</label>
+                <label><input type="checkbox" name="lang_py" value="Python" checked /> Python</label>
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="comment">Ваш комментарий:</label></td>
+              <td>
+                <textarea id="comment" name="comment" cols="34" rows="4"
+                          maxlength="200" placeholder="Не более 200 символов">Спасибо, это тест анкеты студента гр. 220032-11 Евстигнеева Ф.А.</textarea>
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"></td>
+              <td>
+                <button type="submit" formmethod="get" formaction="index.html">Отправить</button>
+                <button type="reset">Отмена</button>
+              </td>
+            </tr>
+          </table>
+        </fieldset>
+      </section>
+
+      <!-- Задание 2: Дополнительные поля ввода данных HTML5 и атрибуты валидации -->
+      <section id="html5-fields">
+        <h2>Задание 2. Поля ввода данных HTML5 и валидация формы</h2>
+        <fieldset>
+          <legend>Контактные данные, дата рождения и параметры обучения (HTML5)</legend>
+          <table class="anketa-table">
+            <tr>
+              <td class="label-col"><label for="birthDate">Дата рождения (date, required):</label></td>
+              <td>
+                <input type="date" id="birthDate" name="birthDate" value="2005-08-14"
+                       min="1990-01-01" max="2010-12-31" required />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="email">E-mail (email, required):</label></td>
+              <td>
+                <input type="email" id="email" name="email" value="fedaevs123@outlook.com"
+                       placeholder="user@gmail.com" size="28" required />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="phone">Телефон (tel, pattern):</label></td>
+              <td>
+                <input type="tel" id="phone" name="phone" value="+7-920-754-32-18"
+                       placeholder="+7-900-123-45-67"
+                       pattern="\+7-\d{3}-\d{3}-\d{2}-\d{2}" required />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="githubUrl">Профиль GitHub (url):</label></td>
+              <td>
+                <input type="url" id="githubUrl" name="githubUrl" value="https://github.com/fevstig"
+                       placeholder="https://github.com/username" size="28" />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="age">Возраст (number: min=16, max=100):</label></td>
+              <td>
+                <input type="number" id="age" name="age" min="16" max="100" step="1" value="20" required />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="specialty">Направление (list + datalist):</label></td>
+              <td>
+                <input type="text" id="specialty" name="specialty" list="specList"
+                       value="Информационная безопасность" size="28" placeholder="Выберите направление" />
+                <datalist id="specList">
+                  <option value="Информационная безопасность" label="ИБ"></option>
+                  <option value="Прикладная информатика" label="ПИ"></option>
+                  <option value="Программная инженерия" label="ПрИнж"></option>
+                </datalist>
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="htmlSkill">Уровень владения HTML5 (range):</label></td>
+              <td>
+                0 <input type="range" id="htmlSkill" name="htmlSkill" min="0" max="100" step="5" value="95" /> 100
+                (<strong><span id="skillVal">95</span>%</strong>)
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="favcolor">Цвет темы (color + datalist):</label></td>
+              <td>
+                <input type="color" id="favcolor" name="favcolor" list="colors" value="#1e88e5" />
+                <datalist id="colors">
+                  <option value="#1e88e5" label="blue"></option>
+                  <option value="#2e7d32" label="green"></option>
+                  <option value="#d32f2f" label="red"></option>
+                </datalist>
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="studyMonth">Месяц и время сдачи (month, time):</label></td>
+              <td>
+                <input type="month" id="studyMonth" name="studyMonth" value="2026-04" />
+                <input type="time" id="studyTime" name="studyTime" value="15:00" />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="portfolioFile">Файлы отчёта (file, multiple):</label></td>
+              <td>
+                <input type="file" id="portfolioFile" name="portfolioFile" multiple />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col"><label for="userPass">Пароль анкеты (password, required):</label></td>
+              <td>
+                <input type="password" id="userPass" name="userPass" value="tulgu2026" required />
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col">Управление отправкой:</td>
+              <td>
+                <input type="submit" value="Отправить с валидацией" />
+                <input type="submit" value="Отправить без проверки (formnovalidate)" formnovalidate />
+              </td>
+            </tr>
+          </table>
+        </fieldset>
+      </section>
+    </form>
+
+    <!-- Задание 3: Обработка и проверка данных анкеты -->
+    <section id="result-section">
+      <h2>Задание 3. Результат обработки данных формы</h2>
+      <div class="result-box" id="formOutput"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Выполнил:</strong> Евстигнеев Фёдор Алексеевич, ст. гр. 220032-11 (3 курс), e-mail: fedaevs123@outlook.com</p>
+  </footer>
+
+  <script>
+    function processFormData() {
+      var fname = document.getElementById("firstName").value;
+      var full = document.getElementById("fullName").value;
+      var grp = document.getElementById("groupCode").value;
+      var genderEl = document.querySelector('input[name="gender"]:checked');
+      var gender = genderEl ? genderEl.value : "";
+      var edu = document.getElementById("education").value;
+      var bdate = document.getElementById("birthDate").value;
+      var email = document.getElementById("email").value;
+      var phone = document.getElementById("phone").value;
+      var age = document.getElementById("age").value;
+      var skill = document.getElementById("htmlSkill").value;
+      var comment = document.getElementById("comment").value;
+
+      document.getElementById("skillVal").textContent = skill;
+
+      var langs = [];
+      var checks = document.querySelectorAll('input[type="checkbox"]:checked');
+      for (var i = 0; i < checks.length; i++) {
+        langs.push(checks[i].value);
+      }
+
+      var queryPreview = "firstName=" + encodeURIComponent(fname) +
+        "&gender=" + encodeURIComponent(gender) +
+        "&education=" + encodeURIComponent(edu) +
+        "&birthDate=" + encodeURIComponent(bdate) +
+        "&email=" + encodeURIComponent(email) +
+        "&phone=" + encodeURIComponent(phone);
+
+      document.getElementById("formOutput").innerHTML =
+        "<p><strong>Сформированная строка GET-запроса (пары ключ=значение):</strong><br/>" +
+        "<code>" + queryPreview + "</code></p>" +
+        "<p><strong>Анкета студента:</strong> " + full + " " + fname + " (гр. " + grp + ", пол: " + gender + ", возраст: " + age + " лет)<br/>" +
+        "<strong>Дата рождения:</strong> " + bdate + " | <strong>E-mail:</strong> " + email + " | <strong>Тел.:</strong> " + phone + "<br/>" +
+        "<strong>Образование:</strong> " + edu + " | <strong>Языки программирования:</strong> " + langs.join(", ") + "<br/>" +
+        "<strong>Комментарий:</strong> " + comment + "</p>";
+    }
+    processFormData();
+  </script>
+</body>
+</html>

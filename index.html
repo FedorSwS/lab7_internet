@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Лабораторная работа № 7 - Основы работы с CSS3 (Евстигнеев Ф.А.)</title>
+  <!-- Задание 1: Подключение внешнего валидного стилевого файла styles.css -->
+  <link rel="stylesheet" type="text/css" href="styles.css" />
+</head>
+<body>
+  <header id="header">
+    <h1>Я, <mark>Евстигнеев Фёдор Алексеевич</mark>, изучаю CSS3 и HTML5</h1>
+    <p>Студент группы 220032-11 | Лабораторная работа № 7 «Основы работы с CSS3»</p>
+  </header>
+
+  <nav id="main-nav">
+    <strong>Навигация по сайту:</strong>
+    <a href="index.html" class="blueLink">Главная страница (ЛР № 3, 4, 7)</a> |
+    <a href="anketa.html">Анкета студента (ЛР № 5, 7)</a> |
+    <a href="#selectors-demo">Селекторы и таблицы</a> |
+    <a href="#form-demo">Псевдоклассы форм</a> |
+    <a href="https://github.com/fevstig">Репозиторий GitHub (атрибут href^="https://")</a>
+  </nav>
+
+  <main id="content">
+    <section class="card" id="selectors-demo">
+      <h2>1. Демонстрация селекторов тегов, классов, идентификаторов и псевдоэлементов</h2>
+      <p class="lead-text">Каскадные таблицы стилей CSS3 позволяют отделить структуру HTML-документа от его визуального представления и гибко настраивать оформление веб-страниц.</p>
+      <div class="article">
+        <p>Дочерний параграф первого уровня вложенности (.article &gt; p — выделен зеленым жирным шрифтом).</p>
+        <div class="content">
+          <p>Вложенный параграф второго уровня (.article .content p — наследует базовый цвет текста).</p>
+        </div>
+      </div>
+      <p><span class="warning">Все стили вынесены во внешний файл styles.css</span></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Зебра-таблица с псевдоклассами :nth-child(odd) и :nth-child(even)</h2>
+      <p>Изучаемые дисциплины и технологии веб-программирования (ст. гр. 220032-11 Евстигнеев Ф.А.):</p>
+      <table class="tech-table">
+        <tr>
+          <th>№</th>
+          <th>Технология / Раздел курса</th>
+          <th>Применяемые селекторы и свойства CSS3</th>
+          <th>Статус изучения</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Семантическая разметка HTML5</td>
+          <td>header, nav, main, section, figure, footer</td>
+          <td>Выполнено (ЛР № 3–4)</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Формы и валидация HTML5</td>
+          <td>input[type], :valid, :invalid, :required, :checked + span</td>
+          <td>Выполнено (ЛР № 5)</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Блоковая модель CSS</td>
+          <td>margin, padding, border, visibility, display, position</td>
+          <td>Выполнено (ЛР № 6)</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Селекторы и каскадность CSS3</td>
+          <td>Классы, ID, псевдоклассы, псевдоэлементы, каскадность</td>
+          <td>Выполнено (ЛР № 7)</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="card" id="form-demo">
+      <h2>3. Стилизация элементов формы с помощью псевдоклассов CSS3</h2>
+      <p>Поля автоматически меняют цвет рамки в зависимости от псевдоклассов :valid, :invalid, :required, :optional, :disabled и :checked + span:</p>
+      <form action="#" method="get">
+        <p>
+          <label for="login">Логин студента (required, :valid): </label>
+          <input type="text" id="login" name="login" value="fevstig_220032" required />
+          <label for="groupDis" style="margin-left: 15px;">Группа (:disabled): </label>
+          <input type="text" id="groupDis" value="220032-11" disabled />
+        </p>
+        <p>
+          <label for="age">Возраст (:in-range 16..100): </label>
+          <input type="number" id="age" name="age" min="16" max="100" value="20" required />
+          <label for="noteOpt" style="margin-left: 15px;">Доп. заметка (:optional): </label>
+          <input type="text" id="noteOpt" name="noteOpt" value="Опциональное поле" />
+        </p>
+        <p>
+          <strong>Изучаемые технологии (:checked + span):</strong>
+          <label><input type="checkbox" name="t1" checked /><span>HTML5 и CSS3</span></label>
+          <label><input type="checkbox" name="t2" checked /><span>JavaScript</span></label>
+          <label><input type="checkbox" name="t3" /><span>PHP</span></label>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="footer-section">
+    <p><strong>Автор:</strong> Евстигнеев Фёдор Алексеевич | <strong>Группа:</strong> 220032-11 | <strong>E-mail:</strong> fedaevs123@outlook.com | <strong>Тел.:</strong> +7-920-754-32-18</p>
+  </footer>
+</body>
+</html>
