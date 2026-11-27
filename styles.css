@@ -220,7 +220,9 @@ a[href^="https://"] {
   margin: 0 0 20px;
 }
 
-.page-navigation button {
+.page-navigation button,
+.page-navigation .page-button {
+  display: inline-block;
   padding: 9px 18px;
   border: 1px solid #1976d2;
   border-radius: 4px;
@@ -232,12 +234,14 @@ a[href^="https://"] {
   cursor: pointer;
 }
 
-.page-navigation button:hover {
+.page-navigation button:hover,
+.page-navigation .page-button:hover {
   background-color: #1976d2;
   color: #ffffff;
 }
 
-.page-navigation button:active {
+.page-navigation button:active,
+.page-navigation .page-button:active {
   background-color: #0d47a1;
   color: #ffffff;
 }
